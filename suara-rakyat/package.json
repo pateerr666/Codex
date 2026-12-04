@@ -1,0 +1,18 @@
+{
+  "name": "suara-rakyat",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.jsx --no-open",
+    "master": "npm run render && npm run finish-master",
+    "render": "remotion render src/index.jsx DontDeadFace out/.dont-dead-face-render.mp4 --codec=h264 --audio-codec=aac --image-format=jpeg --jpeg-quality=93 --concurrency=4",
+    "finish-master": "ffmpeg -nostdin -y -i out/.dont-dead-face-render.mp4 -map 0:v:0 -map 0:a:0 -t 60 -c:v copy -c:a aac -b:a 320k -movflags +faststart out/DONT-DEAD-FACE-master.mp4",
+    "preview": "ffmpeg -y -i out/DONT-DEAD-FACE-master.mp4 -vf scale=1280:640 -c:v libx264 -crf 19 -preset fast -c:a copy -movflags +faststart out/DONT-DEAD-FACE-preview.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.548"
+  }
+}
