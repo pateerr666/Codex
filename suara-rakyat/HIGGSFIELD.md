@@ -1,6 +1,6 @@
 # Produksi aset Higgsfield untuk DON'T DEAD FACE
 
-Gunakan Higgsfield untuk membuat still asap dan menganimasikannya menjadi satu klip smoke plate. Tempatnya pada adegan **Asap dan bara**, dari **00:12,000 hingga 00:18,000** (frame 300–449). Remotion menempatkan klip di atas hutan dan di belakang caption, mewarnainya dengan Violet, dan meleburkannya ke sapuan yang membuka Kalimantan.
+Gunakan Higgsfield untuk membuat still asap dan menganimasikannya menjadi satu klip smoke plate. Tempatnya pada adegan **Asap dan bara**, dari **00:14,000 hingga 00:20,000** (frame 350–499). Remotion menempatkan klip di atas hutan dan di belakang caption, mewarnainya dengan Violet, dan meleburkannya ke sapuan yang membuka Kalimantan.
 
 ## Still tanpa teks
 

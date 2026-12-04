@@ -1,6 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Composition, Easing, Html5Audio, OffthreadVideo, Sequence, interpolate, registerRoot, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
-import {Cinders, Crowd, Flames, Fronds, Hand, Smoke, Trees} from './art';
+import {Cinders, Flames, Fronds, Hand, Smoke, Trees} from './art';
+import {FestivalAudience, FestivalStage, festival} from './festival';
 import {maps} from './maps';
 import {cue, event, ink} from './palette';
 
@@ -15,38 +16,63 @@ const Canvas = ({children}) => (
   </svg>
 );
 
-const Label = ({children, x, y, size, tracking = 3, anchor = 'middle', length, outline = 0}) => (
-  <text x={x} y={y} fontFamily="Anton, sans-serif" fill={ink.ice} textAnchor={anchor}
+const Label = ({children, x, y, size, tracking = 3, anchor = 'middle', length, outline = 0, fill = ink.ice}) => (
+  <text x={x} y={y} fontFamily="Anton, sans-serif" fill={fill} textAnchor={anchor}
     fontSize={size} letterSpacing={tracking} textLength={length} lengthAdjust={length ? 'spacingAndGlyphs' : undefined}
     stroke={outline ? ink.navy : undefined} strokeWidth={outline} paintOrder="stroke fill" strokeLinejoin="round">
     {children}
   </text>
 );
 
-const EventOpening = () => {
+const EventTitle = ({finale = false}) => {
   const f = useCurrentFrame();
-  const appear = span(f, 13, 40);
-  const leave = span(f, 145, 178, 0, 1, easeBoth);
-  const clockAngle = span(f, 13, 145, -22, 0, Easing.linear);
+  const titleFrame = f - (finale ? cue.title - cue.closing : 13);
+  const appear = span(titleFrame, 0, 17);
+  const rise = span(titleFrame, 0, 22, 44, 0);
+  return (
+    <g transform={`translate(0 ${rise})`} opacity={appear}>
+      <path d="M278 220 H1322 L1450 275 L1419 524 L1318 574 H281 L171 523 L153 277Z"
+        fill={festival.panel} stroke={festival.mint} strokeWidth="4" />
+      <path d="M266 216 H1316 L1443 270 M273 579 H1323 L1420 530" fill="none" stroke={festival.gold} strokeWidth="9"/>
+      <path d="M178 343 L262 389 L180 435Z M1423 343 L1339 389 L1420 435Z" fill={festival.coral}/>
+      <path d="M290 478 H1310" fill="none" stroke={festival.coral} strokeWidth="4"/>
+      <Label x={800} y={296} size={38} tracking={10} fill={festival.gold}>MALAM TAHUN BARU</Label>
+      <Label x={800} y={444} size={145} tracking={2} length={1068} outline={11}>{event.name}</Label>
+      <Label x={800} y={538} size={49} tracking={3} length={885}>{event.date} · {event.venue}</Label>
+    </g>
+  );
+};
+
+const PartyScene = ({phase}) => {
+  const f = useCurrentFrame();
+  const offset = {opening: 0, first: cue.openingEnd, second: cue.partyReturns, closing: cue.closing}[phase];
+  const frame = f + offset;
+  const countdown = phase === 'closing' && frame < cue.title;
   return (
     <Canvas>
-      <g opacity={appear * (1 - leave)} transform={`translate(0 ${span(f, 13, 40, 42, 0) - leave * 38})`}>
-        <g transform="translate(800 383)" fill="none">
-          <circle r="285" stroke={ink.violet} strokeWidth="3" opacity=".8"/>
-          <circle r="264" stroke={ink.purple} strokeWidth="11"/>
-          {Array.from({length: 12}, (_, hour) => (
-            <path key={hour} d="M0 -273 V-252" transform={`rotate(${hour * 30})`}
-              stroke={ink.ice} strokeWidth={hour % 3 === 0 ? 6 : 3} opacity={hour === 0 ? .94 : .48}/>
-          ))}
-          <path d="M0 0 V-214" transform={`rotate(${clockAngle})`} stroke={ink.ice} strokeWidth="4" opacity=".85"/>
-        </g>
-        <path d="M285 234 H1315 L1373 283 V499 L1315 552 H285 L227 499 V283Z" fill={ink.navy}/>
-        <path d="M285 234 H1315 M285 552 H1315" stroke={ink.violet} strokeWidth="4"/>
-        <Label x={800} y={296} size={36} tracking={9}>MALAM TAHUN BARU</Label>
-        <Label x={800} y={431} size={142} tracking={3} length={1050} outline={9}>{event.name}</Label>
-        <path d="M344 456 H1256" stroke={ink.violet} strokeWidth="5"/>
-        <Label x={800} y={515} size={45} tracking={2} length={883}>{event.date} · {event.venue}</Label>
-      </g>
+      <FestivalStage frame={frame} midnight={cue.midnight}/>
+      <FestivalAudience frame={frame}/>
+      {phase === 'opening' && <EventTitle/>}
+      {phase === 'first' && <g transform={`translate(0 ${Math.sin(f / 19) * 8})`}>
+        <Label x={800} y={348} size={151} tracking={5} length={1000} outline={12}>SATU MALAM</Label>
+        <Label x={800} y={485} size={156} tracking={4} length={1118} outline={12} fill={festival.gold}>SATU IRAMA</Label>
+      </g>}
+      {phase === 'second' && <g transform={`translate(0 ${span(f, 0, 16, 48, 0)})`}>
+        <Label x={800} y={346} size={139} length={910} outline={11}>RAYAKAN</Label>
+        <Label x={800} y={480} size={147} length={1048} outline={12} fill={festival.mint}>BERSAMA</Label>
+      </g>}
+      {countdown && <g opacity={span(frame, cue.title - 10, cue.title, 1, 0)}>
+        <circle cx="800" cy="386" r="226" fill={festival.panel} stroke={festival.gold} strokeWidth="4"/>
+        {Array.from({length: 12}, (_, i) => (
+          <path key={i} d="M800 169 V194" transform={`rotate(${i * 30} 800 386)`}
+            stroke={i === 0 ? festival.gold : festival.mint} strokeWidth={i % 3 === 0 ? 5 : 2}/>
+        ))}
+        <Label x={800} y={431} size={137} length={355} fill={frame < cue.midnight ? ink.ice : festival.gold}>
+          {frame < cue.midnight ? '23:59' : '00:00'}
+        </Label>
+      </g>}
+      {phase === 'closing' && <EventTitle finale/>}
+      <FestivalAudience frame={frame} close/>
     </Canvas>
   );
 };
@@ -96,8 +122,8 @@ const HiggsfieldSmoke = ({file, durationInFrames}) => {
   );
 };
 
-const ForestScene = ({burning = false, higgsfieldSmoke = ''}) => {
-  const f = useCurrentFrame() + (burning ? cue.smoke : 0);
+const ForestScene = ({higgsfieldSmoke}) => {
+  const f = useCurrentFrame() + 200;
   const zoom = span(f, 0, 35, 1.66, 1.07) + span(f, 46, 210, 0, .07, Easing.linear);
   const density = span(f, 112, 188, 0, .32) + span(f, 200, 416, 0, .68, easeBoth);
   const ignition = span(f, 211, 334);
@@ -111,22 +137,18 @@ const ForestScene = ({burning = false, higgsfieldSmoke = ''}) => {
           <Flames frame={f} opacity={ignition}/>
           <Cinders frame={f} opacity={ignition}/>
         </g>
-        {f < 38 && [0, 1, 2].map((i) => (
-          <ellipse key={i} cx="800" cy="398" rx={(180 + i * 35) * span(f, 0, 38, 1.45, 6.5)} ry={(119 + i * 28) * span(f, 0, 38, 1.45, 6.5)}
-            fill="none" stroke={i === 1 ? ink.violet : ink.navy} strokeWidth={i === 1 ? 16 : 34} opacity={span(f, 14, 38, 1, 0)}/>
-        ))}
       </Canvas>
-      {burning && higgsfieldSmoke && (
+      {higgsfieldSmoke && (
         <Sequence name="Higgsfield • asap" from={cue.higgsfieldSmoke - cue.smoke}
           durationInFrames={smokeFrames} premountFor={fps}>
           <HiggsfieldSmoke file={higgsfieldSmoke} durationInFrames={smokeFrames}/>
         </Sequence>
       )}
       <Canvas>
-        {burning && <g opacity={span(f, 277, 304) * span(f, 413, 440, 1, 0)}>
+        <g opacity={span(f, 221, 246) * span(f, 330, 349, 1, 0)}>
           <path d="M523 599 H1077 L1094 646 L1077 693 H523 L506 646Z" fill={ink.navy}/>
           <Label x={800} y={665} size={48} tracking={6}>ASAP MENYESAKKAN NAPAS</Label>
-        </g>}
+        </g>
       </Canvas>
     </>
   );
@@ -169,54 +191,23 @@ const Region = ({name, theme}) => {
   );
 };
 
-const RegionsTogether = () => {
+const MessageScene = () => {
   const f = useCurrentFrame();
+  const appear = span(f, 0, 14);
   return (
     <Canvas>
-      <rect width="1600" height="800" fill={ink.blue}/>
-      <Smoke frame={f + 670} strength={.85}/>
-      {Object.entries(maps).map(([name, path], i) => (
-        <g key={name} transform={`translate(${-451 + i * 451} ${span(f, 0, 9, 21 * (i - 1), 0)})`}>
-          <path d={path} transform="translate(400 170) scale(.5)" fill={ink.purple} stroke={ink.ice} strokeWidth="7"/>
-          <Label x={800} y={543} size={62} tracking={4} outline={10}>{name.toUpperCase()}</Label>
-        </g>
-      ))}
-    </Canvas>
-  );
-};
-
-const Waves = ({f, cy, alpha = 1}) => (
-  <g fill="none" opacity={alpha}>
-    {[0, 1, 2, 3, 4].map((i) => {
-      const phase = ((f + i * 31) % 155) / 155;
-      return (
-        <ellipse key={i} cx="800" cy={cy} rx={100 + phase * 1130} ry={45 + phase * 530} stroke={i % 2 ? ink.violet : ink.purple}
-          strokeWidth={3 + (1 - phase) * 11} opacity={Math.sin(phase * Math.PI) * .8}/>
-      );
-    })}
-  </g>
-);
-
-const CrowdScene = () => {
-  const f = useCurrentFrame();
-  const abs = f + cue.crowd;
-  const entry = span(f, 0, 46, 0, 1, easeOut);
-  const word = abs >= cue.rakyat ? 'RAKYAT' : 'SUARA';
-  const k = abs - (abs >= cue.rakyat ? cue.rakyat : cue.suara);
-  const sx = span(k, 0, 8, 1.28, .94) + span(k, 8, 15, 0, .06);
-  return (
-    <Canvas>
-      <rect width="1600" height="800" fill={ink.blue}/>
-      <path d="M800 446 L78 0 H325Z M800 446 L461 0 H609Z M800 446 L756 0 H880Z M800 446 L1019 0 H1193Z M800 446 L1341 0 H1600Z" fill={ink.purple} opacity=".64"/>
-      <Waves f={f} cy={454}/>
-      <Smoke frame={abs} strength={.49} y={-125}/>
-      <Crowd entry={entry}/>
-      {k >= 0 && <g transform={`translate(${span(k, 0, 12, word === 'SUARA' ? -65 : 65, 0) + 800} ${span(k, 0, 12, 377, 359)}) scale(${sx})`}>
-        <path d="M-465 54 L427 54 L475 98 H-414Z" fill={ink.violet}/>
-        <Label x={0} y={55} size={240} tracking={3} length={word === 'SUARA' ? 710 : 880} outline={15}>{word}</Label>
-      </g>}
-      <Crowd entry={entry} depth={1}/>
-      <Cinders frame={abs} count={30} opacity={.48}/>
+      <rect width="1600" height="800" fill={festival.panel}/>
+      <Smoke frame={f + cue.message} strength={.55} y={70}/>
+      <path d="M128 123 H1472 M128 677 H1472" stroke={festival.gold} strokeWidth="3" fill="none"/>
+      <g opacity={appear} transform={`translate(0 ${span(f, 0, 16, 25, 0)})`}>
+        <path d="M191 163 H1409 L1462 221 V609 L1409 647 H191 L138 609 V221Z" fill={ink.navy}/>
+        <path d="M197 553 H1403" stroke={festival.mint} strokeWidth="3" opacity=".62"/>
+        <Label x={800} y={231} size={48} tracking={11} fill={festival.gold}>KARHUTLA</Label>
+        <Label x={800} y={359} size={105} tracking={3} length={1124}>“LET THE MUSIC BURN,</Label>
+        <Label x={800} y={490} size={124} tracking={3} length={1018} fill={festival.gold}>NOT THE FOREST.”</Label>
+        <Label x={800} y={591} size={34} tracking={1.35}>Kita boleh merayakan pergantian tahun,</Label>
+        <Label x={800} y={628} size={34} tracking={1.35}>tetapi jangan melupakan bumi yang kita tinggali.</Label>
+      </g>
     </Canvas>
   );
 };
@@ -225,47 +216,17 @@ const HandScene = () => {
   const f = useCurrentFrame() + cue.handStart;
   const lift = span(f, cue.handStart, cue.handFull - 3, 730, 150, Easing.bezier(.44, .02, .69, .56))
     + span(f, cue.handFull - 3, cue.handFull, 0, -150, Easing.bezier(.2, .28, .72, .87));
-  const closing = span(f, cue.closing, cue.closing + 25, 0, 1, easeBoth);
   const post = f - cue.handFull;
-  const titleFrame = f - cue.title;
-  const titleMove = span(titleFrame, 0, 8, 1.065, .987) + span(titleFrame, 8, 14, 0, .013);
   return (
     <Canvas>
-      <defs>
-        <clipPath id="lockup"><path d="M684 153 H1466 V695 H684Z"/></clipPath>
-        <pattern id="halftone" width="14" height="14" patternUnits="userSpaceOnUse">
-          <circle cx="3" cy="3" r="2.1" fill={ink.navy}/>
-          <circle cx="10" cy="10" r="2.1" fill={ink.navy}/>
-        </pattern>
-      </defs>
-      <rect width="1600" height="800" fill={ink.navy}/>
-      <path d="M0 740 L510 0 H1060 L577 800 H0Z" fill={ink.blue}/>
-      <g transform={`translate(${-closing * 344} 0)`}>
-        <ellipse cx="800" cy="408" rx="314" ry="295" fill={ink.purple}/>
-        <ellipse cx="800" cy="408" rx="314" ry="295" fill="url(#halftone)" opacity=".58"/>
-        <ellipse cx="800" cy="408" rx="336" ry="315" fill="none" stroke={ink.violet} strokeWidth="3"/>
-        <ellipse cx="800" cy="408" rx="356" ry="333" fill="none" stroke={ink.violet} strokeWidth="3" strokeDasharray="2 12"/>
-        <Waves f={Math.max(0, post)} cy={410} alpha={span(post, 0, 18, .38, 1) * (1 - closing * .64)}/>
-        <g stroke={ink.ice} strokeWidth="5" fill="none" opacity={post >= 0 ? span(post, 0, 15, 1, .36) : 0}>
-          <path d="M582 220 L525 170 M565 295 L473 273 M568 379 L506 390 M1018 217 L1074 164 M1038 296 L1128 262 M1036 373 L1104 384"/>
-        </g>
+      <FestivalStage frame={f} midnight={cue.midnight}/>
+      <FestivalAudience frame={f}/>
+      <ellipse cx="800" cy="379" rx="319" ry="296" fill={festival.panel} opacity=".92"/>
+      <ellipse cx="800" cy="379" rx="323" ry="300" fill="none" stroke={festival.gold} strokeWidth="5"/>
+      <g stroke={festival.mint} strokeWidth="5" fill="none" opacity={post >= 0 ? span(post, 0, 21, 1, .36) : 0}>
+        <path d="M582 220 L525 170 M565 295 L473 273 M568 379 L506 390 M1018 217 L1074 164 M1038 296 L1128 262 M1036 373 L1104 384"/>
       </g>
-      <Smoke frame={f} strength={.68} y={114}/>
-      <Cinders frame={f} count={38} opacity={.64 - closing * .26}/>
-      <g transform={`translate(${482 - closing * 337} ${59 + lift}) scale(1.15)`}>
-        <Hand/>
-      </g>
-      {titleFrame >= 0 && <g clipPath="url(#lockup)">
-        <path d="M697 158 H1466 V690 H697Z" fill={ink.navy} opacity={span(titleFrame, 0, 9, 0, .94)}/>
-        <g transform={`translate(${716 + span(titleFrame, 0, 12, 380, 0)} 0) scale(${titleMove} 1)`}>
-          <Label x={0} y={212} size={33} tracking={8} anchor="start">MALAM TAHUN BARU</Label>
-          <Label x={0} y={357} size={166} tracking={2} anchor="start" length={539} outline={9}>{event.firstLine}</Label>
-          <Label x={0} y={508} size={164} tracking={2} anchor="start" length={725} outline={9}>{event.secondLine}</Label>
-          <path d="M0 529 H727 L706 541 H0Z" fill={ink.violet}/>
-          <Label x={0} y={594} size={56} tracking={2} anchor="start" length={714}>{event.date} · {event.venue}</Label>
-          <Label x={0} y={654} size={38} tracking={4} anchor="start" length={681}>SUARA RAKYAT · HENTIKAN KARHUTLA</Label>
-        </g>
-      </g>}
+      <g transform={`translate(482 ${59 + lift}) scale(1.15)`}><Hand/></g>
     </Canvas>
   );
 };
@@ -298,20 +259,20 @@ const DontDeadFace = ({higgsfieldSmoke}) => {
   return (
     <AbsoluteFill style={{backgroundColor: ink.navy}}>
       <style>{`@font-face{font-family:Anton;src:url('${staticFile('fonts/Anton-Regular.ttf')}') format('truetype');font-display:block;}`}</style>
-      <Sequence name="Hutan" durationInFrames={cue.smoke} premountFor={fps}><ForestScene/></Sequence>
-      <Sequence name="Identitas acara" durationInFrames={180} premountFor={fps}><EventOpening/></Sequence>
-      <Sequence name="Asap dan bara" from={cue.smoke} durationInFrames={cue.kalimantan - cue.smoke} premountFor={fps}><ForestScene burning higgsfieldSmoke={higgsfieldSmoke}/></Sequence>
+      <Sequence name="Pembuka malam tahun baru" durationInFrames={cue.openingEnd} premountFor={fps}><PartyScene phase="opening"/></Sequence>
+      <Sequence name="Pesta dan musik" from={cue.openingEnd} durationInFrames={cue.smoke - cue.openingEnd} premountFor={fps}><PartyScene phase="first"/></Sequence>
+      <Sequence name="Asap dan bara" from={cue.smoke} durationInFrames={cue.kalimantan - cue.smoke} premountFor={fps}><ForestScene higgsfieldSmoke={higgsfieldSmoke}/></Sequence>
       <Sequence name="Kalimantan" from={cue.kalimantan} durationInFrames={cue.sumatera - cue.kalimantan} premountFor={fps}><Region theme={0} name="Kalimantan"/></Sequence>
       <Sequence name="Sumatera" from={cue.sumatera} durationInFrames={cue.papua - cue.sumatera} premountFor={fps}><Region theme={1} name="Sumatera"/></Sequence>
-      <Sequence name="Papua" from={cue.papua} durationInFrames={cue.regions - cue.papua} premountFor={fps}><Region theme={2} name="Papua"/></Sequence>
-      <Sequence name="Tiga wilayah" from={cue.regions} durationInFrames={cue.crowd - cue.regions} premountFor={fps}><RegionsTogether/></Sequence>
-      <Sequence name="Warga bersuara" from={cue.crowd} durationInFrames={cue.handStart - cue.crowd} premountFor={fps}><CrowdScene/></Sequence>
-      <Sequence name="Salam tiga jari dan judul" from={cue.handStart} durationInFrames={durationInFrames - cue.handStart} premountFor={fps}><HandScene/></Sequence>
-      <Wipe at={cue.kalimantan} radius={15}/>
-      <Wipe at={cue.sumatera} radius={10} reverse/>
-      <Wipe at={cue.papua} radius={10}/>
-      <Wipe at={cue.crowd} radius={12} reverse/>
-      <Wipe at={cue.handStart} radius={10}/>
+      <Sequence name="Papua" from={cue.papua} durationInFrames={cue.message - cue.papua} premountFor={fps}><Region theme={2} name="Papua"/></Sequence>
+      <Sequence name="Tagline dan pesan utama" from={cue.message} durationInFrames={cue.partyReturns - cue.message} premountFor={fps}><MessageScene/></Sequence>
+      <Sequence name="Kembali ke pesta" from={cue.partyReturns} durationInFrames={cue.handStart - cue.partyReturns} premountFor={fps}><PartyScene phase="second"/></Sequence>
+      <Sequence name="Salam tiga jari" from={cue.handStart} durationInFrames={cue.closing - cue.handStart} premountFor={fps}><HandScene/></Sequence>
+      <Sequence name="Tengah malam dan penutup" from={cue.closing} durationInFrames={durationInFrames - cue.closing} premountFor={fps}><PartyScene phase="closing"/></Sequence>
+      <Wipe at={cue.smoke} radius={12}/>
+      <Wipe at={cue.kalimantan} radius={12} reverse/>
+      <Wipe at={cue.partyReturns} radius={12} reverse/>
+      <Wipe at={cue.handStart} radius={8}/>
       <AbsoluteFill style={{backgroundImage: `url(${staticFile('ink-grain.png')})`, backgroundSize: '384px 384px', opacity: .64, pointerEvents: 'none'}}/>
       <AbsoluteFill style={{backgroundColor: '#000000', opacity: 1 - edgeGain(frame, durationInFrames - 1), pointerEvents: 'none'}}/>
       <Html5Audio src={staticFile('feast.mp3')} trimBefore={cue.sourceStart} trimAfter={cue.sourceStart + durationInFrames}

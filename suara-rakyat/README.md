@@ -1,6 +1,6 @@
 # DON'T DEAD FACE
 
-Bumper panggung untuk malam tahun baru pada 31 Desember di Kedai Sawah Sebelas 12. Identitas acara membuka dan menutup bumper. Di bagian tengah, tiga wilayah, warga bersuara, dan salam tiga jari membawa pesan SUARA RAKYAT · HENTIKAN KARHUTLA. Komposisi `DontDeadFace` berdurasi 1.500 frame pada 25 fps, dengan kanvas 3.840 × 1.920 piksel (2:1).
+Bumper panggung untuk malam tahun baru pada 31 Desember di Kedai Sawah Sebelas 12. Panggung, kerumunan, konfeti, dan hitung waktu tengah malam membingkai selipan karhutla. Komposisi `DontDeadFace` berdurasi 1.500 frame pada 25 fps dengan kanvas 3.840 × 1.920 piksel (2:1).
 
 ## Buka dan edit
 
@@ -9,7 +9,7 @@ npm ci
 npm run studio
 ```
 
-Pilih komposisi **DontDeadFace**. Cue tersedia di `src/palette.js` dalam frame yang dihitung dari nol. Adegan, teks, mask, dan transformasi pose dapat diedit di `src/index.jsx`. Bentuk tajuk, frond, asap, api, warga, dan tangan tersedia di `src/art.jsx`. Tangan digambar sebagai satu aset dan digerakkan pada level grup untuk menjaga bentuk jari dan telapak.
+Pilih komposisi **DontDeadFace**. Cue tersedia di `src/palette.js` dalam frame yang dihitung dari nol. Adegan, teks, mask, dan transformasi pose dapat diedit di `src/index.jsx`. Bentuk tajuk, daun, asap, api, warga, dan tangan tersedia di `src/art.jsx`. Lampu, konfeti, kembang api grafis, dan gerak penonton tersedia di `src/festival.jsx`. Tangan digambar sebagai satu aset dan digerakkan pada level grup untuk menjaga bentuk jari dan telapak.
 
 ```sh
 npm run master
@@ -23,8 +23,9 @@ Remotion CLI merender gambar dan audio. FFmpeg memangkas padding AAC pada batas 
 | Aset | Lokasi | Sumber |
 |---|---|---|
 | Hutan tropis, daun foreground, siluet warga, asap, bara, api, dan salam tiga jari | `src/art.jsx` | Ilustrasi vektor orisinal untuk proyek ini |
-| Motif jam, gelombang suara, mask asap, dan tipografi | `src/index.jsx` | Layer animasi Remotion |
+| Jam tengah malam, mask asap, dan tipografi | `src/index.jsx` | Layer animasi Remotion |
 | Kalimantan, Sumatera, dan Papua | `src/maps.js` | [Natural Earth 1:10m Admin 1](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_admin_1_states_provinces.geojson), domain publik. Batas administratif digabung per wilayah, disederhanakan untuk layar panggung, dan diproyeksikan dengan koreksi lintang setempat. Kalimantan dan Papua menggambarkan sisi Indonesia. Sumatera mencakup kelompok provinsi di Sumatera dan kepulauan sekitarnya. |
+| Tata cahaya, konfeti, dan kembang api | `src/festival.jsx` | Ilustrasi vektor orisinal untuk pembuka, pesta, dan penutup |
 | Tekstur tinta | `public/ink-grain.png` | Tekstur raster buatan proyek |
 | Anton Regular | `public/fonts/` | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/anton), SIL Open Font License 1.1. Lisensi disertakan. |
 | Feast – Tarian Penghancur Raya | `public/feast.mp3` | File sumber unggahan pengguna, satu-satunya BGM |
@@ -34,27 +35,34 @@ Remotion CLI merender gambar dan audio. FFmpeg memangkas padding AAC pada batas 
 
 Potongan kontinu **00:34,400–01:34,400** dari file musik asli. Nama unggahan berakhiran .mp3, sementara pemeriksaan media menunjukkan audio AAC dalam kontainer MP4. Proyek menyimpan file asli sesuai ekstensi unggahan. Awal dipilih pada onset yang jelas, lalu energi turun menjelang kemunculan tangan sebelum kembali naik. Cue diperiksa dari PCM sumber yang didekode dengan FFmpeg dan puncak perubahan spektrum antarframe. Gambar dan gain musik naik bersama selama sekitar 1,2 detik di awal, lalu turun bersama hingga hitam dan senyap pada frame terakhir. Referensi MP4 hanya dipakai untuk mempelajari gerak.
 
-| Peristiwa | Frame | Master | Sumber MP3 |
+| Peristiwa | Frame | Master | Sumber musik |
 |---|---:|---:|---:|
-| Hutan, identitas acara, dan awal fade-in | 0 | 00:00,000 | 00:34,400 |
+| Pembuka malam tahun baru dan fade-in | 0 | 00:00,000 | 00:34,400 |
 | Fade-in selesai | 30 | 00:01,200 | 00:35,600 |
-| Asap dan bara | 200 | 00:08,000 | 00:42,400 |
-| Kalimantan | 450 | 00:18,000 | 00:52,400 |
-| Sumatera | 525 | 00:21,000 | 00:55,400 |
-| Papua | 600 | 00:24,000 | 00:58,400 |
-| Tiga wilayah | 675 | 00:27,000 | 01:01,400 |
-| Siluet warga | 700 | 00:28,000 | 01:02,400 |
-| SUARA | 763 | 00:30,520 | 01:04,920 |
-| RAKYAT | 849 | 00:33,960 | 01:08,360 |
-| Tangan mulai naik | 1.066 | 00:42,640 | 01:17,040 |
-| Pose tangan utuh | 1.095 | 00:43,800 | 01:18,200 |
-| Tangan bergeser ke kiri | 1.275 | 00:51,000 | 01:25,400 |
-| Judul acara masuk | 1.326 | 00:53,040 | 01:27,440 |
-| Judul acara stabil | 1.340 | 00:53,600 | 01:28,000 |
-| Fade-out mulai | 1.470 | 00:58,800 | 01:33,200 |
-| Akhir (batas eksklusif) | 1.500 | 01:00,000 | 01:34,400 |
+| Pesta dan musik | 165 | 00:06,600 | 00:41,000 |
+| Asap dan bara | 350 | 00:14,000 | 00:48,400 |
+| Kalimantan | 500 | 00:20,000 | 00:54,400 |
+| Sumatera | 560 | 00:22,400 | 00:56,800 |
+| Papua | 620 | 00:24,800 | 00:59,200 |
+| KARHUTLA, tagline, dan pesan utama | 680 | 00:27,200 | 01:01,600 |
+| Pesta berlanjut | 875 | 00:35,000 | 01:09,400 |
+| Tangan mulai naik | 1066 | 00:42,640 | 01:17,040 |
+| Pose salam tiga jari utuh | 1095 | 00:43,800 | 01:18,200 |
+| Jam menjelang tengah malam | 1155 | 00:46,200 | 01:20,600 |
+| 00:00 dan kembang api | 1224 | 00:48,960 | 01:23,360 |
+| Identitas acara kembali tampil | 1267 | 00:50,680 | 01:25,080 |
+| Fade-out mulai | 1470 | 00:58,800 | 01:33,200 |
+| Akhir (batas eksklusif) | 1500 | 01:00,000 | 01:34,400 |
 
-Pemilihan cue menggunakan analisis sinyal audio. Sesi produksi tidak menyediakan pemantauan audio melalui pendengaran. Puncak transien yang terukur untuk SUARA, RAKYAT, pose tangan, dan judul muncul sekitar 01:04,913, 01:08,345, 01:18,202, dan 01:27,421 pada sumber musik. Pose utuh bertepatan dalam satu frame dengan transien terkuat yang terdeteksi pada rentang klimaks 01:17–01:20. Judul acara, tanggal, dan tempat stabil selama 5,2 detik sebelum fade-out.
+Cue pose, jam tengah malam, dan judul penutup mengikuti transien terukur di sekitar 01:18,202, 01:23,341, dan 01:25,057 pada sumber musik. Pemilihan cue dilakukan melalui analisis sinyal audio.
+
+### Pesan di layar
+
+**KARHUTLA**
+
+**“LET THE MUSIC BURN, NOT THE FOREST.”**
+
+Kita boleh merayakan pergantian tahun, tetapi jangan melupakan bumi yang kita tinggali.
 
 ## Pembacaan gerak referensi
 
@@ -77,4 +85,4 @@ Huruf referensi memadukan display tebal dan rapat dengan serif blok serta aksen 
 
 ## Verifikasi ekspor
 
-Master 3.840 × 1.920 dan preview 1.280 × 640 masing-masing berisi 1.500 frame pada 25 fps. Video H.264, audio AAC stereo, dan kontainer terukur tepat 60,000 detik. Sinkronisasi potongan lagu cocok pada lima titik uji. Pada preview, frame pertama dan terakhir tampil hitam, dan level musik naik serta turun mengikuti kurva fade. Nama acara, tanggal, lokasi, tiga wilayah, dan salam tiga jari diperiksa pada sampel ekspor selebar 420 piksel.
+Master 3.840 × 1.920 dan preview 1.280 × 640 sama-sama berisi 1.500 frame pada 25 fps. Video H.264, audio AAC stereo, dan kontainer masing-masing terukur tepat 60,000 detik. Sinkronisasi audio cocok pada lima titik uji. Fade gambar dan audio diperiksa pada preview, serta tagline, pesan utama, nama acara, tanggal, dan lokasi pada sampel selebar 420 piksel.
