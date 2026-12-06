@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="1920" viewBox="0 0 1920 960" overflow="hidden">
+  <title>Sorot Panggung Kanan</title>
+  <defs>
+    <linearGradient id="beam" x1="0" x2="0" y1="1" y2="0">
+      <stop stop-color="#8438D8" stop-opacity=".74"/>
+      <stop offset="1" stop-color="#8438D8" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="beamHatch" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0v13" stroke="#D6E5FA" stroke-opacity=".19" stroke-width="2.2"/>
+    </pattern>
+  </defs>
+  <g transform="translate(1495 759) rotate(-50.67884345625265)" opacity="0.5252985529780505">
+    <path d="M-28 12-227-1200H227L28 12Z" fill="url(#beam)"/>
+    <path d="M-28 12-227-1200H227L28 12Z" fill="url(#beamHatch)" opacity=".5"/>
+    <path d="M0 0 94-1040M0 0-94-1040" stroke="#8438D8" stroke-width="2" opacity=".85"/>
+  </g>
+  <g transform="translate(1808 759) rotate(-47.47856377455535)" opacity="0.5252985529780505">
+    <path d="M-28 12-227-1200H227L28 12Z" fill="url(#beam)"/>
+    <path d="M-28 12-227-1200H227L28 12Z" fill="url(#beamHatch)" opacity=".5"/>
+    <path d="M0 0 94-1040M0 0-94-1040" stroke="#8438D8" stroke-width="2" opacity=".85"/>
+  </g>
+</svg>

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="1920" viewBox="0 0 1920 960" overflow="hidden">
+  <title>Pegunungan Sawah</title>
+  <g opacity="1">
+    <path d="M0 592 178 504 347 528 504 475 637 530 765 483 904 543 1048 525 1174 574 1380 479 1574 543 1761 477 1920 535V960H0Z" fill="#4D2894"/>
+    <path d="m0 598 228-40 185 31 104-53 135 65 233-40 170 47 270-10 200-40 234 33 161-37v406H0Z" fill="#1A2A60"/>
+  </g>
+</svg>

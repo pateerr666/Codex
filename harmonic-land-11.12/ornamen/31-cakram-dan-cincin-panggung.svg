@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="1920" viewBox="0 0 1920 960" overflow="hidden">
+  <title>Cakram Dan Cincin Panggung</title>
+  <defs>
+    <pattern id="discInk" patternUnits="userSpaceOnUse" width="10" height="10">
+      <circle cx="2.5" cy="2.5" r="1.5" fill="#D6E5FA" opacity=".45"/>
+    </pattern>
+  </defs>
+  <g transform="translate(960 470)" opacity="0.88">
+    <circle r="343.31313633103423" fill="#0B162C" stroke="#8438D8" stroke-width="3"/>
+    <circle r="332.31313633103423" fill="url(#discInk)" opacity=".34"/>
+    <circle r="374.31313633103423" fill="none" stroke="#8438D8" stroke-width="8" stroke-dasharray="89 23 7 23" transform="rotate(162)" opacity=".7"/>
+    <circle r="411.31313633103423" fill="none" stroke="#D6E5FA" stroke-width="2" stroke-dasharray="2 13" transform="rotate(-297)" opacity=".62"/>
+  </g>
+</svg>

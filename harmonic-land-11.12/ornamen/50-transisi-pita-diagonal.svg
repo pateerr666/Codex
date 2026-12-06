@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="1920" viewBox="0 0 1920 960" overflow="hidden">
+  <title>Transisi Pita Diagonal</title>
+  <g transform="translate(428.57142857142844 0) skewX(-23)">
+    <path d="M-1040-20H1040V980H-1040Z" fill="#0B162C"/>
+    <path d="M-1010-20h590v1000h-590ZM450-20h550v1000H450Z" fill="#4D2894"/>
+    <path d="M-1010-20h92v1000h-92ZM910-20h90v1000h-90Z" fill="#8438D8"/>
+    <path d="M-880-20h7v1000h-7ZM847-20h7v1000h-7Z" fill="#D6E5FA"/>
+  </g>
+</svg>

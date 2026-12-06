@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="1920" viewBox="0 0 1920 960" overflow="hidden">
+  <title>Cincin Gelombang Transisi</title>
+  <ellipse cx="960" cy="505" rx="896.8126399348666" ry="482.92382454711986" stroke="#8438D8" fill="none" stroke-width="27" opacity="0.8"/>
+  <ellipse cx="960" cy="505" rx="769.1080806024833" ry="414.89212293914113" stroke="#D6E5FA" fill="none" stroke-width="22" opacity="0.65"/>
+  <ellipse cx="960" cy="505" rx="605.1324038265825" ry="327.53780785670665" stroke="#8438D8" fill="none" stroke-width="17" opacity="0.5"/>
+  <ellipse cx="960" cy="505" rx="400.3517199267251" ry="218.4455526155099" stroke="#8438D8" fill="none" stroke-width="12" opacity="0.3500000000000001"/>
+</svg>

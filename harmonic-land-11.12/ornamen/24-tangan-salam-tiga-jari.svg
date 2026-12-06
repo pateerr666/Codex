@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="1920" viewBox="0 0 1920 960" overflow="hidden">
+  <title>Tangan Salam Tiga Jari</title>
+  <defs>
+    <pattern id="handDots" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#1A2A60" opacity=".49"/>
+    </pattern>
+  </defs>
+  <g opacity="1" transform="translate(968 529.8050575013337) scale(0.9407497788410238)">
+    <path d="M-127 358-106 223Q-109 203-138 164-171 117-169 56-171 16-150-18L-132-53-135-222Q-136-252-111-254-85-254-83-224l6 132 6-200Q-70-326-44-325-18-324-18-289l-3 187 11-166q3-31 28-30 27 2 25 33l-4 191q18-14 38 1 18 13 15 45 27 7 33 35l-1 94q-5 43-42 86-18 22-23 65l3 106Z" transform="translate(16 13)" fill="#8438D8" stroke="#0B162C" stroke-width="24" stroke-linejoin="round"/>
+    <path d="M-127 358-106 223Q-109 203-138 164-171 117-169 56-171 16-150-18L-132-53-135-222Q-136-252-111-254-85-254-83-224l6 132 6-200Q-70-326-44-325-18-324-18-289l-3 187 11-166q3-31 28-30 27 2 25 33l-4 191q18-14 38 1 18 13 15 45 27 7 33 35l-1 94q-5 43-42 86-18 22-23 65l3 106Z" fill="#D6E5FA" stroke="#0B162C" stroke-width="17" stroke-linejoin="round"/>
+    <path d="M-157 100Q-102 168-67 147q44-23 80-6l70-33q-2 41-32 73-25 31-25 73l2 97h-144l19-137q-16-29-33-51Z" fill="#8438D8" opacity=".57"/>
+    <path d="M-127 358-106 223Q-109 203-138 164-171 117-169 56-171 16-150-18L-132-53-135-222Q-136-252-111-254-85-254-83-224l6 132 6-200Q-70-326-44-325-18-324-18-289l-3 187 11-166q3-31 28-30 27 2 25 33l-4 191q18-14 38 1 18 13 15 45 27 7 33 35l-1 94q-5 43-42 86-18 22-23 65l3 106Z" fill="url(#handDots)" opacity=".48"/>
+    <path d="M-81-97l1 93m57-98-5 93m-104-24 8 55m27 145q37-41 88-28m-86-31q34-35 57-28" fill="none" stroke="#1A2A60" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M41-74q23-11 39 8 13 15 10 35-11 24-31 35L21 22-4-11 31-38Z" fill="#8438D8" stroke="#0B162C" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M-152 15Q-136-12-104 3l46 30 78-17Q46 9 61 25 76 45 52 60L-26 90q-33 13-60-9l-37-27" fill="#D6E5FA" stroke="#0B162C" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M28 24q-11 9-8 20 4 10 17 15M-113-226l2 28m69-99-1 31m59-9-2 29" fill="none" stroke="#4D2894" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="1920" viewBox="0 0 1920 960" overflow="hidden">
+  <title>Meter Musik Kiri</title>
+  <g opacity="1" transform="translate(108 492)">
+    <rect x="0" y="-66" width="31.36406840183516" height="4" fill="#D6E5FA"/>
+    <rect x="0" y="-55" width="42.19548227080781" height="4" fill="#8438D8"/>
+    <rect x="0" y="-44" width="40.88781070275819" height="4" fill="#8438D8"/>
+    <rect x="0" y="-33" width="43.805549219446775" height="4" fill="#8438D8"/>
+    <rect x="0" y="-22" width="53.605726496652146" height="4" fill="#D6E5FA"/>
+    <rect x="0" y="-11" width="45.54614935883108" height="4" fill="#8438D8"/>
+    <rect x="0" y="0" width="55.68278468235923" height="4" fill="#8438D8"/>
+    <rect x="0" y="11" width="34.99685204106248" height="4" fill="#8438D8"/>
+    <rect x="0" y="22" width="16.018258874993585" height="4" fill="#D6E5FA"/>
+    <rect x="0" y="33" width="52.523965262526254" height="4" fill="#8438D8"/>
+    <rect x="0" y="44" width="60.697520304904295" height="4" fill="#8438D8"/>
+    <rect x="0" y="55" width="18.179715820821293" height="4" fill="#8438D8"/>
+    <rect x="0" y="66" width="14.977919374821958" height="4" fill="#D6E5FA"/>
+    <path d="M0-89h92M0 89h92" fill="none" stroke="#D6E5FA" opacity=".4"/>
+  </g>
+</svg>

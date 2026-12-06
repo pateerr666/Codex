@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="1920" viewBox="0 0 1920 960" overflow="hidden">
+  <title>Kilau Sekeliling Cincin</title>
+  <g transform="translate(960 470)" opacity="0.88">
+    <path d="M0 -1 .20 -.19 1 0 .20 .19 0 1 -.20 .19 -1 0 -.20 -.19Z" transform="translate(361.730840812396 260.7729463295063) rotate(0) scale(16.710747907209818)" fill="#8438D8"/>
+    <path d="M0 -1 .20 -.19 1 0 .20 .19 0 1 -.20 .19 -1 0 -.20 -.19Z" transform="translate(-292.1913735981214 322.83505147772985) rotate(0) scale(16.710747907209818)" fill="#D6E5FA"/>
+    <path d="M0 -1 .20 -.19 1 0 .20 .19 0 1 -.20 .19 -1 0 -.20 -.19Z" transform="translate(-361.7308408123961 -260.77294632950617) rotate(0) scale(16.710747907209818)" fill="#8438D8"/>
+    <path d="M0 -1 .20 -.19 1 0 .20 .19 0 1 -.20 .19 -1 0 -.20 -.19Z" transform="translate(292.19137359812134 -322.8350514777299) rotate(0) scale(16.710747907209818)" fill="#D6E5FA"/>
+  </g>
+</svg>

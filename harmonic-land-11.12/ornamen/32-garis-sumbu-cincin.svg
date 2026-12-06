@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="1920" viewBox="0 0 1920 960" overflow="hidden">
+  <title>Garis Sumbu Cincin</title>
+  <g transform="translate(960 470)" opacity="0.88">
+    <path d="M-800 0H800M0-425V425" stroke="#8438D8" stroke-dasharray="6 14" stroke-width="2" opacity=".38"/>
+  </g>
+</svg>

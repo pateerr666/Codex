@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="1920" viewBox="0 0 1920 960" overflow="hidden">
+  <title>Langit Sawah</title>
+  <defs>
+    <pattern id="fieldDots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#D6E5FA" opacity=".22"/>
+    </pattern>
+    <linearGradient id="fieldSky" x2="0" y2="1">
+      <stop stop-color="#0B162C"/>
+      <stop offset="1" stop-color="#1A2A60"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="960" fill="url(#fieldSky)"/>
+</svg>

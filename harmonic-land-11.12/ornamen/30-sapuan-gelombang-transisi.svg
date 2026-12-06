@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="1920" viewBox="0 0 1920 960" overflow="hidden">
+  <title>Sapuan Gelombang Transisi</title>
+  <path d="M-150 178.75 Q300 -231.60853279318522 700 100.75 T1450 -3.6085327931852262 T2070 -119.25" fill="none" stroke="#4D2894" opacity="0.7" stroke-width="10.668462203929005"/>
+  <path d="M-150 194.75 Q300 -242.1048026790698 700 100.75 T1450 -14.104802679069778 T2070 -119.25" fill="none" stroke="#D6E5FA" opacity="0.5" stroke-width="3"/>
+  <path d="M-150 210.75 Q300 -241.52132988381052 700 100.75 T1450 -13.521329883810516 T2070 -119.25" fill="none" stroke="#4D2894" opacity="0.7" stroke-width="10.668462203929005"/>
+  <path d="M-150 226.75 Q300 -229.9643464244105 700 100.75 T1450 -1.9643464244105076 T2070 -119.25" fill="none" stroke="#8438D8" opacity="0.7" stroke-width="3"/>
+  <path d="M-150 242.75 Q300 -209.53801495136221 700 100.75 T1450 18.461985048637796 T2070 -119.25" fill="none" stroke="#4D2894" opacity="0.7" stroke-width="10.668462203929005"/>
+  <path d="M-150 258.75 Q300 -183.96132700974812 700 100.75 T1450 44.03867299025189 T2070 -119.25" fill="none" stroke="#8438D8" opacity="0.7" stroke-width="3"/>
+</svg>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="1920" viewBox="0 0 1920 960" overflow="hidden">
+  <title>Gelombang Musik</title>
+  <path d="M-150 624 Q300 320.0955246703475 700 546 T1450 548.0955246703475 T2070 326" fill="none" stroke="#4D2894" opacity="0.7" stroke-width="12.710747907209818"/>
+  <path d="M-150 640 Q300 331.1089048651518 700 546 T1450 559.1089048651518 T2070 326" fill="none" stroke="#D6E5FA" opacity="0.5" stroke-width="3"/>
+  <path d="M-150 656 Q300 329.9038673708791 700 546 T1450 557.9038673708791 T2070 326" fill="none" stroke="#4D2894" opacity="0.7" stroke-width="12.710747907209818"/>
+  <path d="M-150 672 Q300 316.69981155733876 700 546 T1450 544.6998115573388 T2070 326" fill="none" stroke="#8438D8" opacity="0.7" stroke-width="3"/>
+  <path d="M-150 688 Q300 293.90078006900416 700 546 T1450 521.9007800690042 T2070 326" fill="none" stroke="#4D2894" opacity="0.7" stroke-width="12.710747907209818"/>
+  <path d="M-150 704 Q300 265.6577583852337 700 546 T1450 493.6577583852337 T2070 326" fill="none" stroke="#8438D8" opacity="0.7" stroke-width="3"/>
+</svg>

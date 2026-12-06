@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="1920" viewBox="0 0 1920 960" overflow="hidden">
+  <title>Terasering Sawah</title>
+  <g opacity="1">
+    <path d="M0 639Q345 628 568 660T1040 662Q1480 605 1920 637V960H0Z" fill="#0B162C"/>
+    <g>
+      <path d="M-40 659 Q 370 579 885 659 T1970 659" fill="none" stroke="#4D2894" stroke-width="4"/>
+      <path d="M-40 658.7052542187647 Q 370 578.7052542187647 885 658.7052542187647 T1970 658.7052542187647" fill="none" stroke="#8438D8" stroke-width="1.8" opacity="0.42"/>
+    </g>
+    <g>
+      <path d="M-40 677 Q 370 577 885 676 T1970 653" fill="none" stroke="#1A2A60" stroke-width="8"/>
+      <path d="M-40 673.438064765672 Q 370 573.438064765672 885 672.438064765672 T1970 649.438064765672" fill="none" stroke="#8438D8" stroke-width="2.1" opacity="0.39999999999999997"/>
+    </g>
+    <g>
+      <path d="M-40 707 Q 370 587 885 705 T1970 659" fill="none" stroke="#4D2894" stroke-width="12"/>
+      <path d="M-40 702.6799384175746 Q 370 582.6799384175746 885 700.6799384175746 T1970 654.6799384175746" fill="none" stroke="#8438D8" stroke-width="2.4" opacity="0.38"/>
+    </g>
+    <g>
+      <path d="M-40 749 Q 370 609 885 746 T1970 677" fill="none" stroke="#1A2A60" stroke-width="16"/>
+      <path d="M-40 748.7409686887477 Q 370 608.7409686887477 885 745.7409686887477 T1970 676.7409686887477" fill="none" stroke="#8438D8" stroke-width="2.7" opacity="0.36"/>
+    </g>
+    <g>
+      <path d="M-40 803 Q 370 643 885 799 T1970 707" fill="none" stroke="#4D2894" stroke-width="20"/>
+      <path d="M-40 808.7215240476182 Q 370 648.7215240476182 885 804.7215240476182 T1970 712.7215240476182" fill="none" stroke="#8438D8" stroke-width="3" opacity="0.33999999999999997"/>
+    </g>
+    <g>
+      <path d="M-40 869 Q 370 689 885 864 T1970 749" fill="none" stroke="#1A2A60" stroke-width="24"/>
+      <path d="M-40 876.4113239639742 Q 370 696.4113239639742 885 871.4113239639742 T1970 756.4113239639742" fill="none" stroke="#8438D8" stroke-width="3.3" opacity="0.31999999999999995"/>
+    </g>
+    <g>
+      <path d="M-40 947 Q 370 747 885 941 T1970 803" fill="none" stroke="#4D2894" stroke-width="28"/>
+      <path d="M-40 948.6535545072793 Q 370 748.6535545072793 885 942.6535545072793 T1970 804.6535545072793" fill="none" stroke="#8438D8" stroke-width="3.5999999999999996" opacity="0.3"/>
+    </g>
+    <g>
+      <path d="M-40 1037 Q 370 817 885 1030 T1970 869" fill="none" stroke="#1A2A60" stroke-width="32"/>
+      <path d="M-40 1029.7212212965026 Q 370 809.7212212965027 885 1022.7212212965027 T1970 861.7212212965027" fill="none" stroke="#8438D8" stroke-width="3.9000000000000004" opacity="0.27999999999999997"/>
+    </g>
+  </g>
+</svg>

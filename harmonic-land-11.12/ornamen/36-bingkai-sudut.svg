@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="1920" viewBox="0 0 1920 960" overflow="hidden">
+  <title>Bingkai Sudut</title>
+  <path d="M59 159V54H192m1536 0h133v105m0 642v105h-133M192 906H59V801" stroke="#8438D8" stroke-width="2" fill="none" opacity="0.82"/>
+  <path d="M64 91h41M64 107h25m1767-16h-41m41 16h-25M64 869h41m-41-16h25m1767 16h-41m41-16h-25" stroke="#D6E5FA" stroke-width="2" opacity="0.57"/>
+</svg>

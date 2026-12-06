@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="1920" viewBox="0 0 1920 960" overflow="hidden">
+  <title>Kilau Lampu Panggung</title>
+  <g opacity="1.25">
+    <path d="M0 -1 .20 -.19 1 0 .20 .19 0 1 -.20 .19 -1 0 -.20 -.19Z" transform="translate(112 758) rotate(0) scale(17.614330542946426)" fill="#D6E5FA"/>
+    <path d="M0 -1 .20 -.19 1 0 .20 .19 0 1 -.20 .19 -1 0 -.20 -.19Z" transform="translate(425 762) rotate(0) scale(17.614330542946426)" fill="#8438D8"/>
+    <path d="M0 -1 .20 -.19 1 0 .20 .19 0 1 -.20 .19 -1 0 -.20 -.19Z" transform="translate(1495 758) rotate(0) scale(17.614330542946426)" fill="#D6E5FA"/>
+    <path d="M0 -1 .20 -.19 1 0 .20 .19 0 1 -.20 .19 -1 0 -.20 -.19Z" transform="translate(1808 762) rotate(0) scale(17.614330542946426)" fill="#8438D8"/>
+  </g>
+</svg>
