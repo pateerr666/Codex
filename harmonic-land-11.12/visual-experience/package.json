@@ -1,0 +1,25 @@
+{
+  "name": "harmonic-land-visual-experience",
+  "version": "1.0.0",
+  "description": "Visual panggung HARMONIC LAND 11.12",
+  "scripts": {
+    "studio": "remotion studio src/index.tsx --no-open",
+    "master": "node scripts/render.mjs",
+    "preview": "node scripts/render.mjs --preview",
+    "check": "tsc"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

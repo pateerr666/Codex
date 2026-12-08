@@ -44,3 +44,7 @@ Bumper referensi menjadi acuan ritme cut, sapuan, zoom, jeda judul, dan tekstur 
 ## Aset ornamen
 
 Folder [ornamen](ornamen/) berisi 52 aset terpisah. Lihat [indeks visual](ornamen/INDEKS.png) dan [panduan layer](ornamen/PANDUAN.md).
+
+## Visual Experience panggung
+
+Buka [Visual Experience](visual-experience/) untuk 13 klip panggung, pratinjau, panduan cue, dan proyek Remotion.
